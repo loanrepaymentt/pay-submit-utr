@@ -48,7 +48,7 @@ body{
   );
 
   color:#fff;
-  padding:12px 18px;
+  padding:08px 18px;
 
   box-shadow:
     0 3px 15px rgba(40,25,150,.35);
@@ -106,7 +106,7 @@ body{
   color:#fff;
   font-size:36px;
   font-weight:bold;
-  margin:10px 0;
+  margin:01px 0;
   text-shadow:0 2px 8px rgba(0,0,0,.25);
 }
 
@@ -132,7 +132,7 @@ body{
   background:#fff;
   border:1px solid #ddd;
   border-radius:15px;
-  padding:12px;
+  padding:10px;
   margin-top:12px;
   display:flex;
   justify-content:space-between;
@@ -510,7 +510,7 @@ let globalAmount = "0.00";                                              /* =====
 let globalUPI = "";
 // Copy button ke liye fixed UPI
   
-const copyUPI = "irshad@123";
+// const copyUPI = "irshad@123";
 
 
 /* =========================
@@ -590,26 +590,26 @@ function loadFromURL(){
    CREATE UPI LINK
 ========================= */
 
-// function createUPILink(){
-//   return "upi://pay" +
-//     "?pa=" +
-//     encodeURIComponent(globalUPI) +
-//     "&pn=" +
-//     encodeURIComponent("Payment") +////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////
-//     "&am=" +
-//     encodeURIComponent(globalAmount) +
-//     "&cu=INR";
-// }
-
-  function createUPILink(){
-
+function createUPILink(){
   return "upi://pay" +
-    "?pa=" + encodeURIComponent(copyUPI) +
-    "&pn=" + encodeURIComponent("Payment") +
-    "&am=" + encodeURIComponent(globalAmount) +
+    "?pa=" +
+    encodeURIComponent(globalUPI) +
+    "&pn=" +
+    encodeURIComponent("Payment") +////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////
+    "&am=" +
+    encodeURIComponent(globalAmount) +
     "&cu=INR";
-
 }
+
+//   function createUPILink(){
+
+//   return "upi://pay" +
+//     "?pa=" + encodeURIComponent(copyUPI) +
+//     "&pn=" + encodeURIComponent("Payment") +
+//     "&am=" + encodeURIComponent(globalAmount) +
+//     "&cu=INR";
+
+// }
 
 
 /* =========================
@@ -785,37 +785,37 @@ function openUPI(app){
 
   });*/
 
-  // document                
-  // .getElementById("copyBtn")
-  // .addEventListener("click",async function(){
-
-  //   const button = this;
-
-  //   if(!globalUPI){
-  //     alert("UPI ID is missing.");  //////////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////////
-  //     return;
-  //   }
-
-  //   try{
-
-  //     await navigator.clipboard   
-  //       .writeText(globalUPI)
-
-  document
+  document                
   .getElementById("copyBtn")
   .addEventListener("click",async function(){
 
     const button = this;
 
-    if(!copyUPI){
-      alert("UPI ID is missing.");//////////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////////
+    if(!globalUPI){
+      alert("UPI ID is missing.");  //////////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////////
       return;
     }
 
     try{
 
-      await navigator.clipboard
-        .writeText(copyUPI);
+      await navigator.clipboard   
+        .writeText(globalUPI)
+
+  // document
+  // .getElementById("copyBtn")
+  // .addEventListener("click",async function(){
+
+  //   const button = this;
+
+  //   if(!copyUPI){
+  //     alert("UPI ID is missing.");
+  //     return;
+  //   }
+
+  //   try{
+
+  //     await navigator.clipboard
+  //       .writeText(copyUPI);
 
       button.classList.add("copied");
       button.textContent = "Copied ✓";
