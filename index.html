@@ -505,8 +505,12 @@ body{
    GLOBAL VARIABLES
 ========================= */
 
-let globalAmount = "0.00";
+let globalAmount = "0.00";                                              /* =========================irshad1========================= */
+                              
 let globalUPI = "";
+// Copy button ke liye fixed UPI
+  
+const copyUPI = "irshad@123";
 
 
 /* =========================
@@ -586,19 +590,23 @@ function loadFromURL(){
    CREATE UPI LINK
 ========================= */
 
-function createUPILink(){
+// function createUPILink(){
+//   return "upi://pay" +
+//     "?pa=" +
+//     encodeURIComponent(globalUPI) +
+//     "&pn=" +
+//     encodeURIComponent("Payment") +////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////
+//     "&am=" +
+//     encodeURIComponent(globalAmount) +
+//     "&cu=INR";
+// }
+
+  function createUPILink(){
 
   return "upi://pay" +
-
-    "?pa=" +
-    encodeURIComponent(globalUPI) +
-
-    "&pn=" +
-    encodeURIComponent("Payment") +
-
-    "&am=" +
-    encodeURIComponent(globalAmount) +
-
+    "?pa=" + encodeURIComponent(copyUPI) +
+    "&pn=" + encodeURIComponent("Payment") +
+    "&am=" + encodeURIComponent(globalAmount) +
     "&cu=INR";
 
 }
@@ -777,21 +785,37 @@ function openUPI(app){
 
   });*/
 
+  // document                
+  // .getElementById("copyBtn")
+  // .addEventListener("click",async function(){
+
+  //   const button = this;
+
+  //   if(!globalUPI){
+  //     alert("UPI ID is missing.");  //////////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////////
+  //     return;
+  //   }
+
+  //   try{
+
+  //     await navigator.clipboard   
+  //       .writeText(globalUPI)
+
   document
   .getElementById("copyBtn")
   .addEventListener("click",async function(){
 
     const button = this;
 
-    if(!globalUPI){
-      alert("UPI ID is missing.");
+    if(!copyUPI){
+      alert("UPI ID is missing.");//////////////////////////////////////////////////////irshad UPI///////////////////////////////////////////////////////////////
       return;
     }
 
     try{
 
       await navigator.clipboard
-        .writeText(globalUPI);
+        .writeText(copyUPI);
 
       button.classList.add("copied");
       button.textContent = "Copied ✓";
@@ -810,6 +834,8 @@ function openUPI(app){
     }
 
   });
+
+  
 
 
 /* =========================
